@@ -1,0 +1,9 @@
+{
+  "id": "journalint",
+  "name": "Journalint",
+  "version": "1.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Multilingual date links using natural language.",
+  "author": "Pablo Santalla",
+  "isDesktopOnly": false
+}

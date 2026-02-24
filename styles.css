@@ -1,0 +1,112 @@
+.jl-cal {
+  --jl-cal-pad: 16px;
+  --jl-cal-gap: 2px;
+  --jl-cal-outline-w: 2px;
+
+  padding: var(--jl-cal-pad);
+  width: 260px;
+  box-sizing: border-box;
+}
+
+.modal:has(.jl-cal) {
+  width: auto;
+  min-width: unset;
+}
+
+.jl-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.jl-cal-title {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+  border-radius: var(--radius-s);
+  padding: 2px 6px;
+}
+
+.jl-cal-title:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jl-cal-nav {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-s);
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jl-cal-nav:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.jl-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--jl-cal-gap);
+}
+
+.jl-cal-dow {
+  text-align: center;
+  font-size: 10px;
+  color: var(--text-faint);
+  padding-bottom: 4px;
+}
+
+.jl-cal-day {
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+  padding: 4px 0;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  width: 100%;
+}
+
+.jl-cal-day:hover {
+  background: var(--background-modifier-hover);
+}
+
+.jl-cal-day.is-today {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.jl-cal-day.is-outside {
+  color: var(--text-faint);
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+.jl-cal-day.is-focused,
+.jl-cal-title.is-focused {
+  background: var(--background-modifier-hover);
+  outline: var(--jl-cal-outline-w) solid var(--color-accent);
+  outline-offset: calc(var(--jl-cal-outline-w) * -1);
+}
+
+
+/* mobile — respects Obsidian v1.x modal radius; reduced top inset intentionally for a less intrusive feel */
+
+body.is-mobile .jl-cal {
+  --jl-cal-pad: 24px;
+  width: 80vw;
+  border-radius: var(--modal-radius);
+}
