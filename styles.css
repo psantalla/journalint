@@ -106,7 +106,7 @@
 /* mobile — respects Obsidian v1.x modal radius; reduced top inset intentionally for a less intrusive feel */
 
 body.is-mobile .jl-cal {
-  --jl-cal-pad: 24px;
+  --jl-cal-pad: /* affects all sides padding – keeps it more consistent than just using padding-top */ 30px;
   width: 80vw;
   border-radius: var(--modal-radius);
 }
